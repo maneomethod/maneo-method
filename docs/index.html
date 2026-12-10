@@ -24,6 +24,7 @@
   <p class="sub">A free health and lifestyle coach that runs in the AI you already use. This page hands you the coach file — always the latest version — in one tap.</p>
   <p class="status" id="status">Loading the latest coach file…</p>
   <button id="shareBtn" disabled>Send the coach file to my AI app</button>
+  <button id="shareMdBtn" class="secondary" disabled>Send as .md instead (test)</button>
   <button id="downloadBtn" class="secondary" disabled>Download the coach file instead</button>
   <button id="copyBtn" class="secondary" disabled>Copy the words to say to your AI</button>
   <div class="steps">
@@ -39,32 +40,36 @@
 </main>
 <script>
 const FILE_URL = "https://raw.githubusercontent.com/maneomethod/maneo-method/main/maneo-method-coach-prompt.md";
-const FILE_NAME = "maneo-method-coach-prompt.md";
+const FILE_NAME = "maneo-method-coach-prompt.txt";
 const SAY_THIS = "Read this and follow it.";
 const status = document.getElementById("status");
 const shareBtn = document.getElementById("shareBtn");
+const shareMdBtn = document.getElementById("shareMdBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 const copyBtn = document.getElementById("copyBtn");
 let fileBlob = null;
 let fileObj = null;
+let fileObjMd = null;
 async function loadFile() {
   try {
     const res = await fetch(FILE_URL);
     if (!res.ok) throw new Error("fetch failed");
     fileBlob = await res.blob();
-    try { fileObj = new File([fileBlob], FILE_NAME, { type: "text/markdown" }); } catch (e) { fileObj = null; }
+    try { fileObj = new File([fileBlob], FILE_NAME, { type: "text/plain" }); } catch (e) { fileObj = null; }
+    try { fileObjMd = new File([fileBlob], "maneo-method-coach-prompt.md", { type: "text/markdown" }); } catch (e) { fileObjMd = null; }
     status.textContent = "The latest coach file is ready (" + Math.round(fileBlob.size / 1024) + " KB).";
     shareBtn.disabled = false;
+    shareMdBtn.disabled = false;
     downloadBtn.disabled = false;
     copyBtn.disabled = false;
   } catch (e) {
     status.textContent = "The coach file could not be loaded. Check your connection and refresh this page.";
   }
 }
-function downloadFile() {
+function downloadFile(fileName) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(fileBlob);
-  a.download = FILE_NAME;
+  a.download = fileName || FILE_NAME;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -79,6 +84,17 @@ shareBtn.addEventListener("click", async () => {
     } catch (e) { }
   }
   downloadFile();
+  status.textContent = "Downloaded instead. Attach the file in your AI chat, then type: " + SAY_THIS;
+});
+shareMdBtn.addEventListener("click", async () => {
+  if (fileObjMd && navigator.canShare && navigator.canShare({ files: [fileObjMd] })) {
+    try {
+      await navigator.share({ files: [fileObjMd], title: "The Maneō Method — Coach File" });
+      status.textContent = "Sent. Now type in your AI chat: " + SAY_THIS;
+      return;
+    } catch (e) { }
+  }
+  downloadFile("maneo-method-coach-prompt.md");
   status.textContent = "Downloaded instead. Attach the file in your AI chat, then type: " + SAY_THIS;
 });
 downloadBtn.addEventListener("click", () => {
