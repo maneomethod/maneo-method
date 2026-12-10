@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Maneō Method — Get the Coach File</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; line-height: 1.5; color: #1a1a1a; background: #faf8f5; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .sub { color: #555; margin-top: 0; }
+  button { display: block; width: 100%; padding: 16px; margin: 14px 0; font-size: 1.05rem; border-radius: 12px; border: 1px solid #2f5d3a; background: #2f5d3a; color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: #2f5d3a; }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  .status { min-height: 1.5em; color: #2f5d3a; font-weight: 600; }
+  .steps { background: #fff; border: 1px solid #e3ddd2; border-radius: 12px; padding: 16px 20px; }
+  code { background: #f0ece4; padding: 1px 5px; border-radius: 4px; }
+  footer { color: #777; font-size: 0.85rem; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Maneō Method</h1>
+  <p class="sub">A free health and lifestyle coach that runs in the AI you already use. This page hands you the coach file — always the latest version — in one tap.</p>
+  <p class="status" id="status">Loading the latest coach file…</p>
+  <button id="shareBtn" disabled>Send the coach file to my AI app</button>
+  <button id="downloadBtn" class="secondary" disabled>Download the coach file instead</button>
+  <button id="copyBtn" class="secondary" disabled>Copy the words to say to your AI</button>
+  <div class="steps">
+    <p><strong>How it works</strong></p>
+    <ol>
+      <li>Tap <strong>Send the coach file to my AI app</strong> and choose your AI app (ChatGPT, Gemini, Claude, or whichever you use).</li>
+      <li>In the chat that opens, type: <code>Read this and follow it.</code></li>
+      <li>Your coach takes it from there. Your record stays in your chat, with you — nothing is sent anywhere else.</li>
+    </ol>
+    <p>If the send button doesn't offer your AI app, use <strong>Download</strong>, then attach the downloaded file in your AI chat with the paperclip or + button, and type the same words.</p>
+  </div>
+  <footer>© 2026 The Maneō Method. Free to use and share as-is. All rights reserved. Not medical advice.</footer>
+</main>
+<script>
+const FILE_URL = "https://raw.githubusercontent.com/maneomethod/maneo-method/main/maneo-method-coach-prompt.md";
+const FILE_NAME = "maneo-method-coach-prompt.md";
+const SAY_THIS = "Read this and follow it.";
+const status = document.getElementById("status");
+const shareBtn = document.getElementById("shareBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const copyBtn = document.getElementById("copyBtn");
+let fileBlob = null;
+let fileObj = null;
+async function loadFile() {
+  try {
+    const res = await fetch(FILE_URL);
+    if (!res.ok) throw new Error("fetch failed");
+    fileBlob = await res.blob();
+    try { fileObj = new File([fileBlob], FILE_NAME, { type: "text/markdown" }); } catch (e) { fileObj = null; }
+    status.textContent = "The latest coach file is ready (" + Math.round(fileBlob.size / 1024) + " KB).";
+    shareBtn.disabled = false;
+    downloadBtn.disabled = false;
+    copyBtn.disabled = false;
+  } catch (e) {
+    status.textContent = "The coach file could not be loaded. Check your connection and refresh this page.";
+  }
+}
+function downloadFile() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(fileBlob);
+  a.download = FILE_NAME;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+shareBtn.addEventListener("click", async () => {
+  if (fileObj && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+    try {
+      await navigator.share({ files: [fileObj], title: "The Maneō Method — Coach File" });
+      status.textContent = "Sent. Now type in your AI chat: " + SAY_THIS;
+      return;
+    } catch (e) { }
+  }
+  downloadFile();
+  status.textContent = "Downloaded instead. Attach the file in your AI chat, then type: " + SAY_THIS;
+});
+downloadBtn.addEventListener("click", () => {
+  downloadFile();
+  status.textContent = "Downloaded. Attach the file in your AI chat, then type: " + SAY_THIS;
+});
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(SAY_THIS);
+    status.textContent = "Copied: " + SAY_THIS;
+  } catch (e) {
+    status.textContent = "The words to say are: " + SAY_THIS;
+  }
+});
+loadFile();
+</script>
+</body>
+</html>
