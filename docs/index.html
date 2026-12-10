@@ -67,8 +67,9 @@ async function loadFile() {
   }
 }
 function downloadFile(fileName) {
+  const url = URL.createObjectURL(new Blob([fileBlob], { type: "text/plain" }));
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(fileBlob);
+  a.href = url;
   a.download = fileName || FILE_NAME;
   document.body.appendChild(a);
   a.click();
