@@ -3,113 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Maneō Method — Get the Coach File</title>
+<title>The Maneō Method — Install</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; line-height: 1.5; color: #1a1a1a; background: #faf8f5; }
-  main { max-width: 560px; margin: 0 auto; }
-  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
-  .sub { color: #555; margin-top: 0; }
-  button { display: block; width: 100%; padding: 16px; margin: 14px 0; font-size: 1.05rem; border-radius: 12px; border: 1px solid #2f5d3a; background: #2f5d3a; color: #fff; cursor: pointer; }
-  button.secondary { background: #fff; color: #2f5d3a; }
-  button:disabled { opacity: 0.55; cursor: wait; }
-  .status { min-height: 1.5em; color: #2f5d3a; font-weight: 600; }
-  .steps { background: #fff; border: 1px solid #e3ddd2; border-radius: 12px; padding: 16px 20px; }
-  code { background: #f0ece4; padding: 1px 5px; border-radius: 4px; }
-  footer { color: #777; font-size: 0.85rem; margin-top: 28px; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f6f4ef; color: #1d2733; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 6px; }
+  .sub { font-size: 16px; color: #44536a; margin: 0 0 22px; }
+  .card { background: #ffffff; border: 1px solid #e2ddd2; border-radius: 12px; padding: 18px; margin: 0 0 16px; }
+  .step { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a6d1d; margin: 0 0 6px; }
+  .card h2 { font-size: 19px; margin: 0 0 8px; }
+  .card p { font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+  #status { font-size: 15px; background: #eef4ea; border: 1px solid #cfdec6; border-radius: 8px; padding: 10px 12px; }
+  button { display: block; width: 100%; font-size: 17px; font-weight: 600; padding: 14px 16px; margin: 10px 0; border-radius: 10px; border: 1px solid #b9c2cf; background: #ffffff; color: #1d2733; cursor: pointer; }
+  button.primary { background: #1d2733; color: #ffffff; border-color: #1d2733; }
+  button:disabled { opacity: .45; cursor: default; }
+  .words { font-size: 18px; font-weight: 600; text-align: center; background: #f6f4ef; border: 1px dashed #b9c2cf; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  footer { font-size: 13px; color: #66707d; line-height: 1.6; margin-top: 24px; }
 </style>
 </head>
 <body>
-<main>
-  <h1>The Maneō Method</h1>
-  <p class="sub">A free health and lifestyle coach that runs in the AI you already use. This page hands you the coach file — always the latest version — in one tap.</p>
-  <p class="status" id="status">Loading the latest coach file…</p>
-  <button id="shareBtn" disabled>Send the coach file to my AI app</button>
-  <button id="shareMdBtn" class="secondary" disabled>Send as .md instead (test)</button>
-  <button id="downloadBtn" class="secondary" disabled>Download the coach file instead</button>
-  <button id="copyBtn" class="secondary" disabled>Copy the words to say to your AI</button>
-  <div class="steps">
-    <p><strong>How it works</strong></p>
-    <ol>
-      <li>Tap <strong>Send the coach file to my AI app</strong> and choose your AI app (ChatGPT, Gemini, Claude, or whichever you use).</li>
-      <li>In the chat that opens, type: <code>Read this and follow it.</code></li>
-      <li>Your coach takes it from there. Your record stays in your chat, with you — nothing is sent anywhere else.</li>
-    </ol>
-    <p>If the send button doesn't offer your AI app, use <strong>Download</strong>, then attach the downloaded file in your AI chat with the paperclip or + button, and type the same words.</p>
+<div class="wrap">
+  <h1>Install the Maneō Method</h1>
+  <p class="sub">A health and lifestyle coach that lives in the AI you already use. Free — no app, no account, no subscription.</p>
+
+  <div class="card">
+    <p class="step">Step 1</p>
+    <h2>Check the version</h2>
+    <p>This page always carries the latest version of the method. If your coach is running an older one, the steps below update it — your record carries over, nothing starts over.</p>
+    <p id="status">Getting the latest coach file…</p>
   </div>
-  <footer>© 2026 The Maneō Method. Free to use and share as-is. All rights reserved. Not medical advice.</footer>
-</main>
+
+  <div class="card">
+    <p class="step">Step 2</p>
+    <h2>Send it to your AI</h2>
+    <p>One tap sends the coach file straight into your AI app. If sending is not offered on your phone, download the file and attach it in your AI chat instead.</p>
+    <button id="shareBtn" class="primary" disabled>Send the coach file to my AI app</button>
+    <button id="downloadBtn" disabled>Download the coach file instead</button>
+  </div>
+
+  <div class="card">
+    <p class="step">Step 3</p>
+    <h2>Say the words</h2>
+    <p>With the file in your AI chat, say this — then your coach takes it from there:</p>
+    <p class="words">Read this and follow it.</p>
+    <button id="copyBtn" disabled>Copy the words to say to your AI</button>
+  </div>
+
+  <footer>
+    © 2026 The Maneō Method. Free to use and share as-is. All rights reserved. Not medical advice.<br>
+    Questions about the method: email Alice at msalice@muse.ai — put “Maneo Method questions” in the subject line.
+  </footer>
+</div>
+
 <script>
-const FILE_URL = "https://raw.githubusercontent.com/maneomethod/maneo-method/main/maneo-method-coach-prompt.md";
+const FETCH_URL = "https://raw.githubusercontent.com/maneomethod/maneo-method/main/maneo-method-coach-prompt.txt";
 const FILE_NAME = "maneo-method-coach-prompt.txt";
-const SAY_THIS = "Read this and follow it.";
-const status = document.getElementById("status");
+const WORDS = "Read this and follow it.";
+let fileBlob = null;
+
+const statusEl = document.getElementById("status");
 const shareBtn = document.getElementById("shareBtn");
-const shareMdBtn = document.getElementById("shareMdBtn");
 const downloadBtn = document.getElementById("downloadBtn");
 const copyBtn = document.getElementById("copyBtn");
-let fileBlob = null;
-let fileObj = null;
-let fileObjMd = null;
+
+function setStatus(msg) { statusEl.textContent = msg; }
+
 async function loadFile() {
   try {
-    const res = await fetch(FILE_URL);
+    const res = await fetch(FETCH_URL, { cache: "no-store" });
     if (!res.ok) throw new Error("fetch failed");
     fileBlob = await res.blob();
-    try { fileObj = new File([fileBlob], FILE_NAME, { type: "text/plain" }); } catch (e) { fileObj = null; }
-    try { fileObjMd = new File([fileBlob], "maneo-method-coach-prompt.md", { type: "text/markdown" }); } catch (e) { fileObjMd = null; }
-    status.textContent = "The latest coach file is ready (" + Math.round(fileBlob.size / 1024) + " KB).";
+    const text = await fileBlob.text();
+    const firstLine = text.split("\n")[0].trim();
+    const kb = Math.max(1, Math.round(fileBlob.size / 1024));
+    setStatus("Current version: “" + firstLine + "” — " + kb + " KB (" + fileBlob.size.toLocaleString("en-US") + " bytes). Fetched just now.");
     shareBtn.disabled = false;
-    shareMdBtn.disabled = false;
     downloadBtn.disabled = false;
     copyBtn.disabled = false;
   } catch (e) {
-    status.textContent = "The coach file could not be loaded. Check your connection and refresh this page.";
+    setStatus("The coach file could not be fetched. Check your connection and reload this page.");
   }
 }
-function downloadFile(fileName) {
+
+function downloadFile() {
   const url = URL.createObjectURL(new Blob([fileBlob], { type: "text/plain" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = fileName || FILE_NAME;
+  a.download = FILE_NAME;
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  setStatus("Downloaded. Attach the file in your AI chat, then type: " + WORDS);
 }
-shareBtn.addEventListener("click", async () => {
-  if (fileObj && navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+
+async function shareFile() {
+  const file = new File([fileBlob], FILE_NAME, { type: "text/plain" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
-      await navigator.share({ files: [fileObj], title: "The Maneō Method — Coach File" });
-      status.textContent = "Sent. Now type in your AI chat: " + SAY_THIS;
-      return;
-    } catch (e) { }
+      await navigator.share({ files: [file], title: "The Maneō Method — Coach File" });
+      setStatus("Sent. In your AI chat, type: " + WORDS);
+    } catch (e) {
+      if (e && e.name !== "AbortError") downloadFile();
+    }
+  } else {
+    downloadFile();
   }
-  downloadFile();
-  status.textContent = "Downloaded instead. Attach the file in your AI chat, then type: " + SAY_THIS;
-});
-shareMdBtn.addEventListener("click", async () => {
-  if (fileObjMd && navigator.canShare && navigator.canShare({ files: [fileObjMd] })) {
-    try {
-      await navigator.share({ files: [fileObjMd], title: "The Maneō Method — Coach File" });
-      status.textContent = "Sent. Now type in your AI chat: " + SAY_THIS;
-      return;
-    } catch (e) { }
-  }
-  downloadFile("maneo-method-coach-prompt.md");
-  status.textContent = "Downloaded instead. Attach the file in your AI chat, then type: " + SAY_THIS;
-});
-downloadBtn.addEventListener("click", () => {
-  downloadFile();
-  status.textContent = "Downloaded. Attach the file in your AI chat, then type: " + SAY_THIS;
-});
+}
+
+shareBtn.addEventListener("click", shareFile);
+downloadBtn.addEventListener("click", downloadFile);
 copyBtn.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(SAY_THIS);
-    status.textContent = "Copied: " + SAY_THIS;
+    await navigator.clipboard.writeText(WORDS);
+    setStatus("Copied. Paste it into your AI chat, with the file attached.");
   } catch (e) {
-    status.textContent = "The words to say are: " + SAY_THIS;
+    setStatus("The words are: " + WORDS);
   }
 });
+
 loadFile();
 </script>
 </body>
