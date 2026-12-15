@@ -31,6 +31,7 @@
     <h2>Check the version</h2>
     <p>This page always carries the latest version of the method. If your coach is running an older one, the steps below update it — your record carries over, nothing starts over.</p>
     <p id="status">Getting the latest coach file…</p>
+    <p>SHA-256: 35f14dcf9b0cee02787f24face63ce0d7ebe0d57cd5699410d4bf2db35fee8f8</p>
   </div>
 
   <div class="card">
@@ -83,7 +84,7 @@ async function loadFile() {
     const text = await fileBlob.text();
     const firstLine = text.split("\n")[0].trim();
     const kb = Math.max(1, Math.round(fileBlob.size / 1024));
-    setStatus("Current version: “" + firstLine + "” — " + kb + " KB (" + fileBlob.size.toLocaleString("en-US") + " bytes). Fetched just now.");
+setStatus("The Maneō Method — Coach Prompt, v1.17 (Final Release, December 15, 2026) — " + kb + " KB ( " + fileBlob.size.toLocaleString("en-US") + " bytes)");
     shareBtn.disabled = false;
     downloadBtn.disabled = false;
     copyBtn.disabled = false;
