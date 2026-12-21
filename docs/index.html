@@ -84,7 +84,7 @@ async function loadFile() {
     const text = await fileBlob.text();
     const firstLine = text.split("\n")[0].trim();
     const kb = Math.max(1, Math.round(fileBlob.size / 1024));
-setStatus("The Maneō Method — Coach Prompt, v1.18 (Final Release, December 21, 2026) — " + kb + " KB (" + fileBlob.size.toLocaleString("en-US") + " bytes)");
+setStatus("The Maneō Method — Coach Prompt, v2.0 (Final Release, December 21, 2026) — " + kb + " KB (" + fileBlob.size.toLocaleString("en-US") + " bytes)");
     shareBtn.disabled = false;
     downloadBtn.disabled = false;
     copyBtn.disabled = false;
